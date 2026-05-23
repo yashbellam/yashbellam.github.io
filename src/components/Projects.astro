@@ -3,7 +3,7 @@ import projects from "../data/projects";
 import ProjectCard from "./ProjectCard.astro";
 ---
 
-<section id="projects" class="projects">
+<section id="projects" class="section">
     <div class="container">
         <header class="section-header">
             <h2>Projects</h2>
@@ -20,29 +20,6 @@ import ProjectCard from "./ProjectCard.astro";
 </section>
 
 <style>
-    .projects {
-        padding: var(--space-16) 0;
-    }
-
-    .section-header {
-        margin-bottom: var(--space-6);
-    }
-
-    .subtitle {
-        font-family: var(--font-serif);
-        font-size: clamp(1.125rem, 2vw, 1.5rem);
-        font-style: italic;
-        color: var(--color-accent);
-        margin-top: var(--space-2);
-    }
-
-    h2 {
-        font-size: clamp(2rem, 5vw, 3rem);
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 1.1;
-    }
-
     .grid {
         display: flex;
         flex-wrap: wrap;

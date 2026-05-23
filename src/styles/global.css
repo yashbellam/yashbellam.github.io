@@ -84,6 +84,30 @@ svg {
     padding-inline: var(--space-6);
 }
 
+/* Section pattern */
+.section {
+    padding: var(--space-16) 0;
+}
+
+.section-header {
+    margin-bottom: var(--space-6);
+}
+
+.section-header h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+}
+
+.section-header .subtitle {
+    font-family: var(--font-serif);
+    font-size: clamp(1.125rem, 2vw, 1.5rem);
+    font-style: italic;
+    color: var(--color-accent);
+    margin-top: var(--space-2);
+}
+
 /* Typography utilities */
 .serif {
     font-family: var(--font-serif);
@@ -117,13 +141,14 @@ svg {
 }
 
 .btn-primary {
-    background: var(--color-text);
-    color: var(--color-bg);
+    background: transparent;
+    color: var(--color-accent);
+    border-color: var(--color-accent);
 }
 
 .btn-primary:hover {
+    background: rgb(16 185 129 / 0.1);
     transform: translateY(-1px);
-    box-shadow: 0 10px 30px -10px rgb(255 255 255 / 0.3);
 }
 
 .btn-ghost {

@@ -25,11 +25,16 @@ const yearsExperience = new Date().getFullYear() - startYear;
             <span class="sr-only">Android apps, web apps, APIs, services, and things at scale</span>
         </p>
         <div class="ctas">
-            <a href="#projects" class="btn btn-primary">
-                See work <span aria-hidden="true">→</span>
-            </a>
-            <a href="/Yaswanth_Bellam_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+            <a href="/Yaswanth_Bellam_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">
                 Resume <span aria-hidden="true">↗</span>
+            </a>
+            <a
+                href="mailto:yashbellam97@gmail.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-ghost"
+            >
+                Contact me <span aria-hidden="true">↗</span>
             </a>
         </div>
     </div>
@@ -45,9 +50,9 @@ const yearsExperience = new Date().getFullYear() - startYear;
         content: "";
         position: absolute;
         top: -20%;
-        right: -10%;
-        width: 50vw;
-        height: 50vw;
+        right: 0;
+        width: min(50vw, 600px);
+        height: min(50vw, 600px);
         background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
         opacity: 0.15;
         filter: blur(80px);
