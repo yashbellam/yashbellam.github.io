@@ -1,0 +1,38 @@
+---
+import logo from "../assets/yb-logo.svg";
+---
+
+<header>
+    <a href="/" class="logo">
+        <img src={logo.src} alt="YB logo" />
+    </a>
+    <nav>
+        <a href="#projects" class="btn btn-text">Projects</a>
+        <a href="/Yaswanth_Bellam_Resume.pdf" target="_blank" rel="noopener" class="btn btn-primary">Resume</a>
+    </nav>
+</header>
+
+<style>
+    header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5em;
+    }
+
+    .logo {
+        height: 2em;
+        display: inline-block;
+    }
+
+    .logo img {
+        height: 100%;
+        filter: invert(100%);
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 0.5em;
+    }
+</style>
