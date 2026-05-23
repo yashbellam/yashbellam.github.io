@@ -4,9 +4,12 @@ import ProjectCard from "./ProjectCard.astro";
 ---
 
 <section id="projects" class="projects">
-    <div class="extended">
-        <h2>My projects</h2>
-        <ul class="card-list">
+    <div class="container">
+        <header class="section-header">
+            <p class="eyebrow">Selected work</p>
+            <h2>Projects</h2>
+        </header>
+        <ul class="grid">
             {projects.map((project) => (
                 <li>
                     <ProjectCard project={project} />
@@ -18,22 +21,32 @@ import ProjectCard from "./ProjectCard.astro";
 
 <style>
     .projects {
-        text-align: center;
+        padding: var(--space-24) 0;
     }
 
-    .extended {
-        max-width: 1230px;
-        margin: 0 auto;
+    .section-header {
+        margin-bottom: var(--space-12);
     }
 
-    .extended h2 {
-        margin: 0 1em 0.5em;
-        text-align: initial;
+    .eyebrow {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--color-accent);
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        margin-bottom: var(--space-2);
     }
 
-    .card-list {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
+    h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: var(--space-6);
     }
 </style>

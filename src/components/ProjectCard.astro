@@ -11,113 +11,124 @@ const { project } = Astro.props;
 ---
 
 <article class="card">
-    <div class="title">
-        <ul class="tech-list">
-            {project.technologies.map((t) => (
-                <li>
-                    <img src={t.logo.src} alt={`${t.name} logo`} title={t.name} />
-                </li>
-            ))}
-        </ul>
+    <div class="header">
         <h3>{project.name}</h3>
-    </div>
-    <div class="details">
-        <p>{project.description}</p>
-        <ul class="url-list">
+        <div class="actions">
             {project.urls.live && (
-                <li>
-                    <a href={project.urls.live} target="_blank" rel="noopener noreferrer" title="Visit website">
-                        <img src={globeLogo.src} alt="Website" />
-                    </a>
-                </li>
+                <a href={project.urls.live} target="_blank" rel="noopener noreferrer" aria-label="Visit website">
+                    <img src={globeLogo.src} alt="" />
+                </a>
             )}
             {project.urls.github && (
-                <li>
-                    <a href={project.urls.github} target="_blank" rel="noopener noreferrer" title="Visit GitHub">
-                        <img src={githubLogo.src} alt="GitHub" />
-                    </a>
-                </li>
+                <a href={project.urls.github} target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub">
+                    <img src={githubLogo.src} alt="" />
+                </a>
             )}
-        </ul>
+        </div>
     </div>
+    <p class="description">{project.description}</p>
+    <ul class="tech">
+        {project.technologies.map((t) => (
+            <li>
+                <img src={t.logo.src} alt={`${t.name} logo`} title={t.name} />
+            </li>
+        ))}
+    </ul>
 </article>
 
 <style>
     .card {
-        text-align: initial;
-        display: inline-block;
-        margin: 1em;
-    }
-
-    .title {
-        width: 16em;
-        height: 5.5em;
-        background-color: var(--color-card-title);
-        position: relative;
-        border-radius: 5px 5px 0 0;
-    }
-
-    .title h3 {
-        position: absolute;
-        bottom: 0;
-        margin: 0.5em;
-        font-family: var(--font-display);
-        font-weight: 300;
-    }
-
-    .tech-list {
-        position: absolute;
-        margin: 0.5em;
         display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+        padding: var(--space-6);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-md);
+        transition:
+            transform 250ms ease,
+            border-color 250ms ease,
+            box-shadow 250ms ease;
     }
 
-    .tech-list li {
-        height: 1.5em;
-        margin: 0.2em 0.1em 0;
+    .card:hover {
+        transform: translateY(-4px);
+        border-color: var(--color-accent);
+        box-shadow: 0 12px 40px -16px rgb(16 185 129 / 0.3);
     }
 
-    .tech-list img {
-        height: 100%;
-    }
-
-    .details {
-        width: 16em;
-        height: 8em;
-        background-color: var(--color-card-body);
-        border-radius: 0 0 5px 5px;
-        padding: 1em;
-        position: relative;
-    }
-
-    .details p {
-        font-family: var(--font-body);
-        font-weight: 300;
-    }
-
-    .url-list {
-        position: absolute;
-        margin: 0.5em;
-        bottom: 0;
-        right: 0;
+    .header {
         display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--space-4);
     }
 
-    .url-list li {
-        margin: 0 0.2em;
+    h3 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
     }
 
-    .url-list a {
-        height: 2em;
-        display: inline-block;
+    .actions {
+        display: flex;
+        gap: var(--space-2);
+        flex-shrink: 0;
     }
 
-    .url-list img {
-        height: 100%;
+    .actions a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border-radius: var(--radius-sm);
+        transition: background 200ms ease;
+    }
+
+    .actions a:hover {
+        background: var(--color-surface-2);
+    }
+
+    .actions img {
+        width: 1.125rem;
+        height: 1.125rem;
         filter: invert(70%);
-        transition: filter 150ms;
+        transition: filter 200ms ease;
     }
 
-    .url-list a:hover img {
+    .actions a:hover img {
         filter: invert(100%);
+    }
+
+    .description {
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        flex: 1;
+    }
+
+    .tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        align-items: center;
+        padding-top: var(--space-2);
+        border-top: 1px solid var(--color-border);
+    }
+
+    .tech li {
+        height: 1.25rem;
+    }
+
+    .tech img {
+        height: 100%;
+        opacity: 0.85;
+        transition: opacity 200ms ease;
+    }
+
+    .tech li:hover img {
+        opacity: 1;
     }
 </style>
