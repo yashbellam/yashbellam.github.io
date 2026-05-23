@@ -9,9 +9,9 @@
     --color-text: #fafafa;
     --color-text-muted: #9ca3af;
     --color-text-subtle: #6b7280;
-    --color-accent: #a78bfa;
-    --color-accent-hot: #ec4899;
-    --gradient-accent: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-hot) 100%);
+    --color-accent: #10b981;
+    --color-accent-soft: #34d399;
+    --color-accent-warm: #fbbf24;
 
     /* Typography */
     --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -91,11 +91,8 @@ svg {
     font-weight: 400;
 }
 
-.gradient-text {
-    background: var(--gradient-accent);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+.accent-text {
+    color: var(--color-accent);
 }
 
 /* Buttons */

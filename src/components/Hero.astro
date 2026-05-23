@@ -1,31 +1,163 @@
 ---
+const startYear = 2021;
+const yearsExperience = new Date().getFullYear() - startYear;
 ---
 
-<section>
-    <div class="wrapper">
-        <div class="intro">
-            <h1>Hello world, this is <span class="name">Yaswanth.</span></h1>
-            <p>I am a full stack developer.</p>
+<section class="hero">
+    <div class="container">
+        <p class="eyebrow">Hi, I'm</p>
+        <h1 class="name accent-text">Yaswanth<span class="name-comma">,</span></h1>
+        <p class="tagline">
+            a software engineer for <span class="years">{yearsExperience}</span> years
+            <span class="build-phrase">
+                building
+                <span class="rotator" aria-hidden="true">
+                    <span class="rotator-inner">
+                        <span>services</span>
+                        <span>web apps</span>
+                        <span>APIs</span>
+                        <span>Android apps</span>
+                        <span class="serif">things at scale</span>
+                        <span>services</span>
+                    </span>
+                </span>
+            </span>
+            <span class="sr-only">Android apps, web apps, APIs, services, and things at scale</span>
+        </p>
+        <div class="ctas">
+            <a href="#projects" class="btn btn-primary">
+                See work <span aria-hidden="true">→</span>
+            </a>
+            <a href="/Yaswanth_Bellam_Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">
+                Resume <span aria-hidden="true">↗</span>
+            </a>
         </div>
     </div>
 </section>
 
 <style>
-    .intro {
-        margin: 0 0 2em;
-        font-family: var(--font-display);
+    .hero {
+        position: relative;
+        padding: var(--space-32) 0 var(--space-24);
     }
 
-    .intro h1 {
-        margin: 0.5em 0;
-        font-weight: 300;
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: -20%;
+        right: -10%;
+        width: 50vw;
+        height: 50vw;
+        background: radial-gradient(circle, var(--color-accent) 0%, transparent 70%);
+        opacity: 0.15;
+        filter: blur(80px);
+        pointer-events: none;
+        z-index: 0;
+    }
+
+    .hero .container {
+        position: relative;
+        z-index: 1;
+    }
+
+    .eyebrow {
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        color: var(--color-text-muted);
+        margin-bottom: var(--space-3);
+        font-weight: 500;
     }
 
     .name {
+        font-size: clamp(2.5rem, 7vw, 4.5rem);
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        margin-bottom: var(--space-3);
+    }
+
+    .name-comma {
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        font-weight: 400;
+        color: var(--color-text-muted);
+        letter-spacing: 0;
+        margin-left: 0.1em;
+        vertical-align: baseline;
+    }
+
+    .tagline {
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        line-height: 1.4;
+        color: var(--color-text-muted);
+        max-width: 50rem;
+        margin-bottom: var(--space-8);
+    }
+
+    .years {
+        color: var(--color-text);
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-weight: 400;
+    }
+
+    .rotator {
+        display: inline-block;
+        height: 1.4em;
+        overflow: hidden;
+        vertical-align: top;
+        color: var(--color-text);
         font-weight: 600;
     }
 
-    .intro p {
-        font-weight: 200;
+    .build-phrase {
+        white-space: nowrap;
+    }
+
+    .rotator-inner {
+        display: flex;
+        flex-direction: column;
+        animation: rotate-words 12s ease-in-out infinite;
+    }
+
+    .rotator-inner span {
+        line-height: 1.4em;
+        height: 1.4em;
+        white-space: nowrap;
+    }
+
+    .rotator .serif {
+        color: var(--color-accent-warm);
+    }
+
+    @keyframes rotate-words {
+        0%, 14% { transform: translateY(0); }
+        18%, 32% { transform: translateY(-1.4em); }
+        36%, 50% { transform: translateY(-2.8em); }
+        54%, 68% { transform: translateY(-4.2em); }
+        72%, 86% { transform: translateY(-5.6em); }
+        90%, 100% { transform: translateY(-7em); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .rotator-inner {
+            animation: none;
+        }
+    }
+
+    .ctas {
+        display: flex;
+        gap: var(--space-3);
+        flex-wrap: wrap;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
     }
 </style>
