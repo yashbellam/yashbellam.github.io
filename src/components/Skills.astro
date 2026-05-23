@@ -2,13 +2,17 @@
 import skills from "../data/skills";
 ---
 
-<section class="skills">
-    <div class="wrapper">
-        <h2>Skills</h2>
-        <ul>
+<section id="skills" class="skills">
+    <div class="container">
+        <header class="section-header">
+            <h2>Skills</h2>
+            <p class="subtitle">What I work with</p>
+        </header>
+        <ul class="chips">
             {skills.map((skill) => (
-                <li>
-                    <img src={skill.logo.src} alt={`${skill.name} logo`} title={skill.name} />
+                <li class="chip">
+                    <img src={skill.logo.src} alt="" aria-hidden="true" />
+                    <span>{skill.name}</span>
                 </li>
             ))}
         </ul>
@@ -17,23 +21,60 @@ import skills from "../data/skills";
 
 <style>
     .skills {
-        margin: 2em 0;
-        text-align: center;
+        padding: var(--space-24) 0;
     }
 
-    .skills ul {
+    .section-header {
+        margin-bottom: var(--space-6);
+    }
+
+    h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+
+    .subtitle {
+        font-family: var(--font-serif);
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        font-style: italic;
+        color: var(--color-accent);
+        margin-top: var(--space-2);
+    }
+
+    .chips {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
-        margin: 2em 0;
+        gap: var(--space-3);
     }
 
-    .skills li {
-        height: 4em;
-        margin: 0.5em;
+    .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        padding: var(--space-2) var(--space-4);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        border-radius: var(--radius-pill);
+        font-size: 0.9375rem;
+        font-weight: 500;
+        transition:
+            transform 250ms ease,
+            border-color 250ms ease,
+            box-shadow 250ms ease;
     }
 
-    .skills img {
-        height: 100%;
+    .chip:hover {
+        transform: translateY(-2px);
+        border-color: var(--color-accent);
+        box-shadow: 0 8px 24px -12px rgb(16 185 129 / 0.4);
+    }
+
+    .chip img {
+        width: 1.125rem;
+        height: 1.125rem;
+        object-fit: contain;
     }
 </style>

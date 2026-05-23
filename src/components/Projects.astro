@@ -44,8 +44,14 @@ import ProjectCard from "./ProjectCard.astro";
     }
 
     .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
         gap: var(--space-6);
+    }
+
+    .grid > li {
+        flex: 0 1 320px;
+        max-width: 100%;
     }
 </style>
