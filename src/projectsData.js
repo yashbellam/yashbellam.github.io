@@ -36,7 +36,7 @@ const projectsData = [
         projectName: "CongreGator",
         projectDescription: "An Android app which helps people walk safely at night by assigning walking partners.",
         urls: {
-            githubUrl: "https://github.com/yashbellam97/CongreGator"
+            githubUrl: "https://github.com/yashbellam/CongreGator"
         }
     },
     {
@@ -66,8 +66,8 @@ const projectsData = [
         projectName: "Personal Library",
         projectDescription: "A web app which helps users keep track of their reading by adding and deleting books.",
         urls: {
-            liveUrl: "https://yashbellam97.github.io/Personal-Library/",
-            githubUrl: "https://github.com/yashbellam97/Personal-Library"
+            liveUrl: "https://yashbellam.github.io/Personal-Library/",
+            githubUrl: "https://github.com/yashbellam/Personal-Library"
         }
     },
     {
@@ -89,7 +89,7 @@ const projectsData = [
         projectName: "YAHNA",
         projectDescription: "Yet Another Hacker News App with infinite scroll to read news articles right on your phone.",
         urls: {
-            githubUrl: "https://github.com/yashbellam97/YAHNA"
+            githubUrl: "https://github.com/yashbellam/YAHNA"
         }
     },
     {
@@ -123,7 +123,7 @@ const projectsData = [
         projectName: "Twitter Clone",
         projectDescription: "A full-stack web app that allows users to register, tweet, follow, mention, and use hashtags.",
         urls: {
-            githubUrl: "https://github.com/yashbellam97/Twitter-Clone"
+            githubUrl: "https://github.com/yashbellam/Twitter-Clone"
         }
     },
     {
@@ -145,8 +145,8 @@ const projectsData = [
         projectName: "Etch-a-Sketch",
         projectDescription: "A digital Etch-a-Sketch pad that allows users to write by tracing the path with their cursor.",
         urls: {
-            liveUrl: "https://yashbellam97.github.io/etch-a-sketch/",
-            githubUrl: "https://github.com/yashbellam97/etch-a-sketch"
+            liveUrl: "https://yashbellam.github.io/etch-a-sketch/",
+            githubUrl: "https://github.com/yashbellam/etch-a-sketch"
         }
     }
 ]

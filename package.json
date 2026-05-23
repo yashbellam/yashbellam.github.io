@@ -1,8 +1,8 @@
 {
-    "name": "yashbellam97.github.io",
+    "name": "yashbellam.github.io",
     "version": "0.1.0",
     "private": true,
-    "homepage": "https://yashbellam97.github.io",
+    "homepage": "https://yashbellam.github.io",
     "dependencies": {
         "@material-ui/core": "^4.11.2",
         "@testing-library/jest-dom": "^4.2.4",

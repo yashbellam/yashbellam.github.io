@@ -9,12 +9,12 @@ function Footer() {
             <p>&copy; Yaswanth Bellam</p>
             <ul>
                 <li>
-                    <a href="https://www.linkedin.com/in/yashbellam97/">
+                    <a href="https://www.linkedin.com/in/yashbellam/">
                         <img id="linkedin-logo" src={linkedInLogo} alt="LinkedIn logo" />
                     </a>
                 </li>
                 <li>
-                    <a href="https://github.com/yashbellam97">
+                    <a href="https://github.com/yashbellam">
                         <img id="github-logo" src={gitHubLogo} alt="GitHub logo" />
                     </a>
                 </li>
