@@ -1,0 +1,123 @@
+---
+import type { Project } from "../data/projects";
+import globeLogo from "../assets/logos/globe-logo.svg";
+import githubLogo from "../assets/logos/github-logo.svg";
+
+interface Props {
+    project: Project;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="card">
+    <div class="title">
+        <ul class="tech-list">
+            {project.technologies.map((t) => (
+                <li>
+                    <img src={t.logo.src} alt={`${t.name} logo`} title={t.name} />
+                </li>
+            ))}
+        </ul>
+        <h3>{project.name}</h3>
+    </div>
+    <div class="details">
+        <p>{project.description}</p>
+        <ul class="url-list">
+            {project.urls.live && (
+                <li>
+                    <a href={project.urls.live} target="_blank" rel="noopener noreferrer" title="Visit website">
+                        <img src={globeLogo.src} alt="Website" />
+                    </a>
+                </li>
+            )}
+            {project.urls.github && (
+                <li>
+                    <a href={project.urls.github} target="_blank" rel="noopener noreferrer" title="Visit GitHub">
+                        <img src={githubLogo.src} alt="GitHub" />
+                    </a>
+                </li>
+            )}
+        </ul>
+    </div>
+</article>
+
+<style>
+    .card {
+        text-align: initial;
+        display: inline-block;
+        margin: 1em;
+    }
+
+    .title {
+        width: 16em;
+        height: 5.5em;
+        background-color: var(--color-card-title);
+        position: relative;
+        border-radius: 5px 5px 0 0;
+    }
+
+    .title h3 {
+        position: absolute;
+        bottom: 0;
+        margin: 0.5em;
+        font-family: var(--font-display);
+        font-weight: 300;
+    }
+
+    .tech-list {
+        position: absolute;
+        margin: 0.5em;
+        display: flex;
+    }
+
+    .tech-list li {
+        height: 1.5em;
+        margin: 0.2em 0.1em 0;
+    }
+
+    .tech-list img {
+        height: 100%;
+    }
+
+    .details {
+        width: 16em;
+        height: 8em;
+        background-color: var(--color-card-body);
+        border-radius: 0 0 5px 5px;
+        padding: 1em;
+        position: relative;
+    }
+
+    .details p {
+        font-family: var(--font-body);
+        font-weight: 300;
+    }
+
+    .url-list {
+        position: absolute;
+        margin: 0.5em;
+        bottom: 0;
+        right: 0;
+        display: flex;
+    }
+
+    .url-list li {
+        margin: 0 0.2em;
+    }
+
+    .url-list a {
+        height: 2em;
+        display: inline-block;
+    }
+
+    .url-list img {
+        height: 100%;
+        filter: invert(70%);
+        transition: filter 150ms;
+    }
+
+    .url-list a:hover img {
+        filter: invert(100%);
+    }
+</style>

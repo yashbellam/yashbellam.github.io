@@ -1,0 +1,39 @@
+---
+import projects from "../data/projects";
+import ProjectCard from "./ProjectCard.astro";
+---
+
+<section id="projects" class="projects">
+    <div class="extended">
+        <h2>My projects</h2>
+        <ul class="card-list">
+            {projects.map((project) => (
+                <li>
+                    <ProjectCard project={project} />
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .projects {
+        text-align: center;
+    }
+
+    .extended {
+        max-width: 1230px;
+        margin: 0 auto;
+    }
+
+    .extended h2 {
+        margin: 0 1em 0.5em;
+        text-align: initial;
+    }
+
+    .card-list {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+</style>
