@@ -1,0 +1,135 @@
+---
+import experience from "../data/experience";
+---
+
+<section id="experience" class="experience">
+    <div class="container">
+        <header class="section-header">
+            <h2>Experience</h2>
+            <p class="subtitle">Where I've worked</p>
+        </header>
+        <ol class="list">
+            {experience.map((entry) => (
+                <li class="entry">
+                    <div class="logo" aria-hidden="true">
+                        {entry.logo ? (
+                            <img src={entry.logo.src} alt="" />
+                        ) : (
+                            <span>{entry.company.charAt(0)}</span>
+                        )}
+                    </div>
+                    <div class="body">
+                        <h3>{entry.role}</h3>
+                        <p class="meta">
+                            <span class="company">{entry.company}</span>
+                            <span class="sep" aria-hidden="true">·</span>
+                            <span class="dates">
+                                {entry.start} &mdash; {entry.end ?? "present"}
+                            </span>
+                        </p>
+                        {entry.description && <p class="description">{entry.description}</p>}
+                    </div>
+                </li>
+            ))}
+        </ol>
+    </div>
+</section>
+
+<style>
+    .experience {
+        padding: var(--space-24) 0;
+    }
+
+    .section-header {
+        margin-bottom: var(--space-6);
+    }
+
+    .subtitle {
+        font-family: var(--font-serif);
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        font-style: italic;
+        color: var(--color-accent);
+        margin-top: var(--space-2);
+    }
+
+    h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+
+    .list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .entry {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: var(--space-6);
+        padding: var(--space-6) 0;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .entry:last-child {
+        border-bottom: none;
+    }
+
+    .logo {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: var(--radius-md);
+        background: var(--color-surface);
+        border: 1px solid var(--color-border);
+        flex-shrink: 0;
+    }
+
+    .logo img {
+        width: 1.75rem;
+        height: 1.75rem;
+        object-fit: contain;
+    }
+
+    .logo span {
+        font-family: var(--font-sans);
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--color-text);
+    }
+
+    h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+    }
+
+    .meta {
+        color: var(--color-text-muted);
+        font-size: 0.9375rem;
+        margin-top: var(--space-1);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: var(--space-2);
+    }
+
+    .sep {
+        color: var(--color-text-subtle);
+    }
+
+    .dates {
+        color: var(--color-text-subtle);
+        font-variant-numeric: tabular-nums;
+    }
+
+    .description {
+        color: var(--color-text-muted);
+        font-size: 0.875rem;
+        margin-top: var(--space-2);
+    }
+</style>

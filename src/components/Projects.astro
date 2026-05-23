@@ -6,8 +6,8 @@ import ProjectCard from "./ProjectCard.astro";
 <section id="projects" class="projects">
     <div class="container">
         <header class="section-header">
-            <p class="eyebrow">Selected work</p>
             <h2>Projects</h2>
+            <p class="subtitle">Selected work</p>
         </header>
         <ul class="grid">
             {projects.map((project) => (
@@ -25,16 +25,15 @@ import ProjectCard from "./ProjectCard.astro";
     }
 
     .section-header {
-        margin-bottom: var(--space-12);
+        margin-bottom: var(--space-6);
     }
 
-    .eyebrow {
-        font-size: 0.875rem;
-        font-weight: 500;
+    .subtitle {
+        font-family: var(--font-serif);
+        font-size: clamp(1.125rem, 2vw, 1.5rem);
+        font-style: italic;
         color: var(--color-accent);
-        text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-bottom: var(--space-2);
+        margin-top: var(--space-2);
     }
 
     h2 {
