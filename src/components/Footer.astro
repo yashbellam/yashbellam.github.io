@@ -1,0 +1,69 @@
+---
+import linkedInLogo from "../assets/logos/linkedin-logo.svg";
+import githubLogo from "../assets/logos/github-logo.svg";
+---
+
+<footer>
+    <p>&copy; Yaswanth Bellam</p>
+    <ul>
+        <li>
+            <a
+                href="https://www.linkedin.com/in/yashbellam/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="linkedin"
+                aria-label="LinkedIn"
+            >
+                <img src={linkedInLogo.src} alt="" />
+            </a>
+        </li>
+        <li>
+            <a
+                href="https://github.com/yashbellam"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="github"
+                aria-label="GitHub"
+            >
+                <img src={githubLogo.src} alt="" />
+            </a>
+        </li>
+    </ul>
+</footer>
+
+<style>
+    footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1.5em;
+        font-family: var(--font-body);
+    }
+
+    ul {
+        display: flex;
+    }
+
+    li {
+        margin: 0 0.2em;
+    }
+
+    a {
+        height: 2.5em;
+        display: inline-block;
+    }
+
+    img {
+        height: 100%;
+        filter: grayscale(1) brightness(0.7);
+        transition: filter 200ms;
+    }
+
+    .linkedin:hover img {
+        filter: none;
+    }
+
+    .github:hover img {
+        filter: invert(100%);
+    }
+</style>
