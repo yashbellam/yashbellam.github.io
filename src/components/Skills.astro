@@ -1,0 +1,39 @@
+---
+import skills from "../data/skills";
+---
+
+<section class="skills">
+    <div class="wrapper">
+        <h2>Skills</h2>
+        <ul>
+            {skills.map((skill) => (
+                <li>
+                    <img src={skill.logo.src} alt={`${skill.name} logo`} title={skill.name} />
+                </li>
+            ))}
+        </ul>
+    </div>
+</section>
+
+<style>
+    .skills {
+        margin: 2em 0;
+        text-align: center;
+    }
+
+    .skills ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 2em 0;
+    }
+
+    .skills li {
+        height: 4em;
+        margin: 0.5em;
+    }
+
+    .skills img {
+        height: 100%;
+    }
+</style>
