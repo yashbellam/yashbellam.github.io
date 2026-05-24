@@ -94,12 +94,12 @@ const { project } = Astro.props;
     .actions img {
         width: 1.125rem;
         height: 1.125rem;
-        filter: invert(70%);
-        transition: filter 200ms ease;
+        opacity: 0.7;
+        transition: opacity 200ms ease;
     }
 
     .actions a:hover img {
-        filter: invert(100%);
+        opacity: 1;
     }
 
     .description {

@@ -133,10 +133,10 @@ svg {
     line-height: 1;
     border: 1px solid transparent;
     transition:
-        transform 200ms ease,
-        background 200ms ease,
-        border-color 200ms ease,
-        box-shadow 200ms ease;
+        transform 250ms ease,
+        background 250ms ease,
+        border-color 250ms ease,
+        box-shadow 250ms ease;
     cursor: pointer;
 }
 
@@ -148,7 +148,8 @@ svg {
 
 .btn-primary:hover {
     background: rgb(16 185 129 / 0.1);
-    transform: translateY(-1px);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px -16px rgb(16 185 129 / 0.3);
 }
 
 .btn-ghost {
@@ -159,5 +160,7 @@ svg {
 
 .btn-ghost:hover {
     background: var(--color-surface);
-    border-color: var(--color-border-hover);
+    border-color: var(--color-accent);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px -16px rgb(16 185 129 / 0.3);
 }

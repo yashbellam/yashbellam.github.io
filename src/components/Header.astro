@@ -69,12 +69,14 @@ import githubLogo from "../assets/logos/github-logo.svg";
     .logo {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
+        width: 2.5rem;
         height: 2.5rem;
-        padding: var(--space-1);
     }
 
     .logo img {
-        height: 100%;
+        width: 2rem;
+        height: 2rem;
         filter: invert(100%);
         transition: opacity 200ms ease;
     }
@@ -96,22 +98,19 @@ import githubLogo from "../assets/logos/github-logo.svg";
         width: 2.25rem;
         height: 2.25rem;
         border-radius: var(--radius-sm);
-        transition: background 200ms ease;
+        transition:
+            background 200ms ease,
+            transform 200ms ease;
     }
 
     .icon-btn:hover {
         background: var(--color-surface);
+        transform: translateY(-1px);
     }
 
     .icon-btn img {
         width: 1.125rem;
         height: 1.125rem;
-        filter: brightness(0) invert(70%);
-        transition: filter 200ms ease;
-    }
-
-    .icon-btn:hover img {
-        filter: brightness(0) invert(100%);
     }
 
     .btn-sm {
