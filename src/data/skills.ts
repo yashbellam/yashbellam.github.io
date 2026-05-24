@@ -14,7 +14,6 @@ import kotlinLogo from "../assets/logos/kotlin-logo.svg";
 import phpLogo from "../assets/logos/php-logo.svg";
 import pythonLogo from "../assets/logos/python-logo.svg";
 import reactLogo from "../assets/logos/react-logo.svg";
-import springBootLogo from "../assets/logos/spring-boot-logo.svg";
 
 export interface Skill {
     name: string;
@@ -29,7 +28,6 @@ const skills: Skill[] = [
     { name: "Android", logo: androidLogo },
     { name: "Git", logo: gitLogo },
     { name: "React", logo: reactLogo },
-    { name: "Spring Boot", logo: springBootLogo },
     { name: "Python", logo: pythonLogo },
     { name: "C#", logo: cSharpLogo },
     { name: "SQL", logo: databaseLogo },
