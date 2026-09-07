@@ -43,6 +43,7 @@ import experience from "../data/experience";
     }
 
     .entry {
+        container-type: inline-size;
         display: grid;
         grid-template-columns: auto 1fr;
         align-items: start;
@@ -131,11 +132,24 @@ import experience from "../data/experience";
     .dates {
         color: var(--color-text-subtle);
         font-variant-numeric: tabular-nums;
+        white-space: nowrap;
     }
 
     .description {
         color: var(--color-text-muted);
         font-size: 0.875rem;
         margin-top: var(--space-2);
+    }
+
+    @container (max-width: 25rem) {
+        .meta {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0;
+        }
+
+        .sep {
+            display: none;
+        }
     }
 </style>
