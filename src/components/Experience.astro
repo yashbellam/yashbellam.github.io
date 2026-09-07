@@ -14,17 +14,21 @@ import experience from "../data/experience";
                     <div class="logo" aria-hidden="true">
                         <img src={entry.logo.src} alt="" />
                     </div>
-                    <div class="body">
-                        <h3>{entry.role}</h3>
-                        <p class="meta">
-                            <span class="company">{entry.company}</span>
-                            <span class="sep" aria-hidden="true">·</span>
-                            <span class="dates">
-                                {entry.start} &mdash; {entry.end ?? "present"}
-                            </span>
-                        </p>
-                        {entry.description && <p class="description">{entry.description}</p>}
-                    </div>
+                    <ol class:list={["roles", { tracked: entry.roles.length > 1 }]}>
+                        {entry.roles.map((role) => (
+                            <li class="body">
+                                <h3>{role.title}</h3>
+                                <p class="meta">
+                                    <span class="company">{entry.company}</span>
+                                    <span class="sep" aria-hidden="true">·</span>
+                                    <span class="dates">
+                                        {role.start} &mdash; {role.end ?? "present"}
+                                    </span>
+                                </p>
+                                {role.description && <p class="description">{role.description}</p>}
+                            </li>
+                        ))}
+                    </ol>
                 </li>
             ))}
         </ol>
@@ -32,29 +36,6 @@ import experience from "../data/experience";
 </section>
 
 <style>
-    .experience {
-        padding: var(--space-16) 0;
-    }
-
-    .section-header {
-        margin-bottom: var(--space-6);
-    }
-
-    .subtitle {
-        font-family: var(--font-serif);
-        font-size: clamp(1.125rem, 2vw, 1.5rem);
-        font-style: italic;
-        color: var(--color-accent);
-        margin-top: var(--space-2);
-    }
-
-    h2 {
-        font-size: clamp(2rem, 5vw, 3rem);
-        font-weight: 800;
-        letter-spacing: -0.03em;
-        line-height: 1.1;
-    }
-
     .list {
         display: flex;
         flex-direction: column;
@@ -64,7 +45,7 @@ import experience from "../data/experience";
     .entry {
         display: grid;
         grid-template-columns: auto 1fr;
-        align-items: center;
+        align-items: start;
         gap: var(--space-6);
         padding: var(--space-6);
         background: var(--color-surface);
@@ -101,6 +82,36 @@ import experience from "../data/experience";
         font-size: 1.125rem;
         font-weight: 700;
         letter-spacing: -0.01em;
+    }
+
+    .roles {
+        --role-gap: calc(var(--space-8) + var(--space-2));
+        --connector-inset: var(--space-2);
+        --connector-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+        display: flex;
+        flex-direction: column;
+        gap: var(--role-gap);
+    }
+
+    .roles.tracked li + li {
+        position: relative;
+    }
+
+    /* Connector drawn in the gap above each later role, brightening toward the promotion. */
+    .roles.tracked li + li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: calc((var(--role-gap) - var(--connector-inset)) * -1);
+        width: 2px;
+        height: calc(var(--role-gap) - var(--connector-inset) * 2);
+        border-radius: 999px;
+        background: linear-gradient(to top, transparent, var(--connector-color));
+        transition: background 250ms ease;
+    }
+
+    .entry:hover .roles {
+        --connector-color: var(--color-accent);
     }
 
     .meta {
